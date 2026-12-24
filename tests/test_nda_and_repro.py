@@ -32,7 +32,7 @@ EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]")
 MODERN_YEAR_RE = re.compile(r"\b202[0-9]\b")
 LOCAL_PATH_RE = re.compile(r"(/Users/[A-Za-z0-9_.-]+|/home/[A-Za-z0-9_.-]+|[A-Za-z]:\\\\Users\\\\)")
 
-TEXT_SUFFIXES = {".py", ".md", ".html", ".json", ".csv", ".yml", ".yaml", ".txt"}
+TEXT_SUFFIXES = {".py", ".md", ".html", ".json", ".csv", ".yml", ".yaml", ".txt", ".toml"}
 SKIP_DIRS = {".git", ".venv", "__pycache__", ".pytest_cache", "work", "data"}
 
 
