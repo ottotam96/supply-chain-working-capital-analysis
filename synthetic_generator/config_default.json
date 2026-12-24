@@ -1,0 +1,113 @@
+{
+  "scale": {
+    "seed": 42,
+    "n_vehicles": 120000,
+    "n_total_unique_so": 220000,
+    "so_duplicate_line_rate": 0.45,
+    "dummy_base_year": 2001,
+    "n_years": 6,
+    "annual_volume_weights": {
+      "Year 1": 0.02,
+      "Year 2": 0.10,
+      "Year 3": 0.18,
+      "Year 4": 0.24,
+      "Year 5": 0.23,
+      "Year 6": 0.23
+    }
+  },
+  "network": {
+    "n_dealers": 80,
+    "n_vessels": 120,
+    "currency": "EUR",
+    "regions": ["Region_A", "Region_B", "Region_C", "Region_D"],
+    "region_weights": [0.65, 0.20, 0.10, 0.05],
+    "region_last_mile_median_days": [2.0, 4.0, 8.0, 5.0]
+  },
+  "push_pull": {
+    "enable_year4_regime_shift": true,
+    "constant_pull_share": 0.45,
+    "pull_share_by_year": {
+      "Year 1": 0.62,
+      "Year 2": 0.65,
+      "Year 3": 0.48,
+      "Year 4": 0.28,
+      "Year 5": 0.42,
+      "Year 6": 0.52
+    },
+    "upstream_pull_share_within_pull": 0.40,
+    "fresh_push_share_within_push": 0.45,
+    "pull_dwell_mu": 1.60,
+    "pull_dwell_sigma": 0.55,
+    "fresh_push_dwell_mu": 2.45,
+    "fresh_push_dwell_sigma": 0.50,
+    "aged_push_dwell_mu": 4.10,
+    "aged_push_dwell_sigma": 0.65,
+    "push_gross_margin_mix_lift_pp": 0.35,
+    "otif_base_probability": 0.82,
+    "otif_late_vessel_penalty_prob": 0.15
+  },
+  "maritime": {
+    "enable_corridor_rerouting": true,
+    "enable_weekday_waves": true,
+    "vessel_pareto_alpha": 1.10,
+    "base_sea_transit_pre_y4_days": 24.0,
+    "reroute_shift_y4_days": 12.0,
+    "reroute_shift_y5_days": 14.0,
+    "reroute_shift_y6_days": 10.0,
+    "late_vessel_rate_target": 0.28,
+    "port_handover_mean_days": 3.5,
+    "port_handover_dwell_slope": 0.40,
+    "transshipment_rate": 0.16,
+    "transshipment_dwell_penalty_days": 12.0,
+    "gate_in_weekday_weights": [0.26, 0.20, 0.18, 0.16, 0.14, 0.04, 0.02],
+    "gate_out_weekday_weights": [0.16, 0.18, 0.19, 0.20, 0.25, 0.01, 0.01]
+  },
+  "sku": {
+    "enable_sku_imbalance": true,
+    "n_models": 20,
+    "n_total_skus": 200,
+    "n_dormant_skus": 20,
+    "dormant_soh_units": 240,
+    "dormant_shipping_units": 180,
+    "n_understocked_skus": 30,
+    "n_overstocked_skus": 55,
+    "annual_margin_trend_pp": 3.0,
+    "wacc_rate": 0.08,
+    "non_fin_carry_rate": 0.10
+  },
+  "financial": {
+    "enable_order_batching": true,
+    "billing_lag_mu": 1.05,
+    "billing_lag_sigma": 0.85,
+    "ledger_post_lag_prob": 0.55,
+    "reg_lag_mu": 3.05,
+    "reg_lag_sigma": 0.95,
+    "base_dso_credit_days": 30.0,
+    "base_dpo_days": 60.0,
+    "status_shares": {
+      "Customer Received": 0.72,
+      "Delivered": 0.15,
+      "SOH": 0.045,
+      "Offline": 0.030,
+      "Shipping": 0.025,
+      "Booked": 0.015,
+      "Gated Out": 0.010,
+      "Quality": 0.005
+    }
+  },
+  "etl_noise": {
+    "inject_etl_noise": true,
+    "mixed_date_formats": true,
+    "sentinel_1900_rate": 0.08,
+    "bulk_backfill_month_day": "06-15",
+    "bulk_backfill_rate": 0.05,
+    "exact_duplicate_row_rate": 0.005,
+    "cutoff_so_year6_export": true
+  },
+  "output": {
+    "output_dir": "data",
+    "vt_filename": "vehicle_tracking_synthetic.csv",
+    "so_filename": "sales_orders_synthetic.csv",
+    "summary_filename": "synthetic_summary.json"
+  }
+}

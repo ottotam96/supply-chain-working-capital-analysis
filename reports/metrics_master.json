@@ -1,0 +1,84 @@
+{
+  "disclosure": "100% stylized synthetic simulation generated from synthetic_generator/generate_synthetic_data.py.",
+  "dataset": {
+    "seed": 42,
+    "vt_rows": 120000,
+    "so_rows": 301094,
+    "so_unique_orders": 207651,
+    "matched_vehicles": 85665,
+    "sentinel_1900_rows": 33676,
+    "backfill_y6_rows": 6049,
+    "exact_duplicate_rows": 597
+  },
+  "lead_times_and_bottlenecks": {
+    "sea_transit_mean_days": 35.54,
+    "port_handover_mean_days": 3.37,
+    "compound_dwell_mean_days": 38.89,
+    "compound_dwell_median_days": 14.0,
+    "last_mile_mean_days": 5.07,
+    "billing_lag_mean_days": 4.12,
+    "transshipment_dwell_penalty_ols_days": 11.47,
+    "ols_dwell_r2": 0.0693
+  },
+  "push_vs_pull": {
+    "pull_dwell_mean_days": 12.12,
+    "push_dwell_mean_days": 72.33,
+    "pull_wait_mean_days": 34.5,
+    "push_wait_mean_days": 12.43,
+    "controlled_push_dwell_ols_days": 58.1533,
+    "controlled_push_wait_ols_days": -22.2054,
+    "controlled_push_aging90_or": 36.599
+  },
+  "working_capital_and_ccc": {
+    "open_pipeline_units": 12031,
+    "open_pipeline_cogs_eur_m": 220.41,
+    "base_compound_ccc_days": 13.0,
+    "carrying_cost_18pct_total_eur_m": 36.04,
+    "carrying_cost_18pct_per_unit_eur": 341.42,
+    "carrying_cost_18pct_gm_share_pct": 5.12,
+    "controlled_push_net_margin_eur_coef": -391.26
+  },
+  "safety_stock": {
+    "total_skus": 200,
+    "open_soh_units": 5367,
+    "policy_ss_units": 974,
+    "excess_units": 4389,
+    "excess_eur_m": 79.99,
+    "deficit_units": 246,
+    "color_pool_savings_units": 243,
+    "color_pool_savings_pct": 26.2,
+    "param_vs_bootstrap_r": 0.9994
+  },
+  "executive_impact": {
+    "base_annual_units": 27500,
+    "base_unit_cogs_eur": 17300.0,
+    "base_unit_rev_eur": 23700.0,
+    "base_case_proj_ccc_days": -21.61,
+    "base_case_wc_flow_eur_m": 48.17,
+    "base_case_excess_soh_eur_m": 53.15,
+    "base_case_ann_savings_eur_m": 6.07,
+    "base_case_npv_3yr_eur_m": 10.33,
+    "base_case_payback_months": 9.9,
+    "base_case_roi_3yr_pct": 507.0
+  },
+  "ml_holdout_y6": {
+    "train_rows": 66876,
+    "val_y6_rows": 13373,
+    "m1_chosen_threshold": 0.28,
+    "m1_logit_roc_auc": 0.7793,
+    "m1_xgb_roc_auc": 0.7809,
+    "m1_xgb_pr_auc": 0.858,
+    "m1_xgb_accuracy": 0.7289,
+    "m1_xgb_precision": 0.7236,
+    "m1_xgb_recall": 0.939,
+    "m2_all_pull_xgb_mae_days": 6.2,
+    "m2_all_pull_xgb_medae_days": 4.63,
+    "m2_all_pull_xgb_within14d_pct": 96.1,
+    "m2_tp_xgb_mae_days": 6.27,
+    "m3_ridge_log_rmse": 0.9431,
+    "m3_xgb_log_rmse": 0.9239,
+    "m3_xgb_days_mae": 23.5,
+    "m3_xgb_breach_roc_auc": 0.7613,
+    "m3_xgb_breach_pr_auc": 0.3042
+  }
+}

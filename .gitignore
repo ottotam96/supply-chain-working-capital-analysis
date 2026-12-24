@@ -1,0 +1,18 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.venv_*/
+venv/
+.pytest_cache/
+
+# Generated raw synthetic CSVs and intermediate parquets/models (reproducible via run_pipeline.py)
+synthetic_generator/data/
+work/
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
