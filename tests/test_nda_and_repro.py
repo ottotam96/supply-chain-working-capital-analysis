@@ -124,9 +124,9 @@ def test_zero_drift_between_metrics_master_and_deliverables() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     sim_html = (ROOT / "reports" / "Supply_Chain_Financial_Simulator.html").read_text(encoding="utf-8")
 
-    for fig_num in range(1, 10):
-        matches = list((ROOT / "reports" / "charts").glob(f"fig0{fig_num}_*.png"))
-        assert len(matches) == 1 and matches[0].stat().st_size > 10_000, f"Missing or empty chart fig0{fig_num}"
+    for fig_num in range(1, 11):
+        matches = list((ROOT / "reports" / "charts").glob(f"fig{fig_num:02d}_*.png"))
+        assert len(matches) == 1 and matches[0].stat().st_size > 10_000, f"Missing or empty chart fig{fig_num:02d}"
 
     for rep_name in [
         "01_statistical_and_bottleneck_analysis.md",
@@ -134,6 +134,7 @@ def test_zero_drift_between_metrics_master_and_deliverables() -> None:
         "03_sku_safety_stock_and_inventory_audit.md",
         "04_predictive_ml_holdout_results.md",
         "05_executive_roadmap_and_roi.md",
+        "06_causal_inference_ate_analysis.md",
         "Working_Capital_CCC_Holding_Cost_Model.xlsx",
         "Supply_Chain_Financial_Simulator.html",
         "data/sku_safety_stock_table.csv",
@@ -141,8 +142,14 @@ def test_zero_drift_between_metrics_master_and_deliverables() -> None:
         p = ROOT / "reports" / rep_name
         assert p.exists() and p.stat().st_size > 1_000, f"Missing or empty deliverable: {rep_name}"
 
+    causal_rep = (ROOT / "reports" / "06_causal_inference_ate_analysis.md").read_text(encoding="utf-8")
+
     assert f"{master['dataset']['vt_rows']:,}" in readme
     assert f"{master['working_capital_and_ccc']['base_compound_ccc_days']:+.2f} d" in readme
+    assert f"{master['causal_inference']['transshipment_aipw_ate_days']:+.2f} d" in readme
+    assert f"EUR {master['causal_inference']['push_net_margin_aipw_eur']:+.2f}/u" in readme
+    assert f"{master['causal_inference']['transshipment_aipw_ate_days']:+.2f} d" in causal_rep
+    assert f"EUR {master['causal_inference']['push_net_margin_aipw_eur']:+.2f}" in causal_rep
     assert f"{master['ml_holdout_y6']['m1_xgb_roc_auc']:.4f}" in readme
     assert f"{master['ml_holdout_y6']['m3_xgb_breach_roc_auc']:.4f}" in readme
     assert f"EUR {master['executive_impact']['base_case_npv_3yr_eur_m']:.2f}M" in readme

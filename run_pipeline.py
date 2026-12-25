@@ -4,7 +4,8 @@ Runs every stage of the stylized automotive supply-chain analytics, working-capi
 financial modeling, temporal ML pipeline, and deliverable generation from scratch:
   1. Synthetic dataset generation (`synthetic_generator/generate_synthetic_data.py`)
   2. Core analytics (`lead_time_bottlenecks`, `push_pull_analysis`,
-     `safety_stock_analysis`, `working_capital_ccc`, `executive_impact_model`)
+     `safety_stock_analysis`, `working_capital_ccc`, `causal_ate_estimation`,
+     `executive_impact_model`)
   3. Zero-leakage temporal ML (`data_prep`, `train_model1_pull`, `train_model2_wait`,
      `train_model3_dwell`, `evaluate_holdout`)
   4. Zero-drift deliverables (`build_wc_excel_model`, `generate_charts`,
@@ -60,23 +61,24 @@ def main() -> None:
         ("3. Push vs. Pull CODP & Causal Regressions", [py, "src/analytics/push_pull_analysis.py"]),
         ("4. SKU Safety Stock, ABC-XYZ & Risk Pooling", [py, "src/analytics/safety_stock_analysis.py"]),
         ("5. Working Capital, CCC & Carrying Cost Model", [py, "src/analytics/working_capital_ccc.py"]),
-        ("6. Executive Transformation ROI & Pilot Power", [py, "src/analytics/executive_impact_model.py"]),
+        ("6. Formal Causal Inference (AIPW, DoubleML & Refutations)", [py, "src/analytics/causal_ate_estimation.py"]),
+        ("7. Executive Transformation ROI & Pilot Power", [py, "src/analytics/executive_impact_model.py"]),
     ]
     if not args.skip_ml:
         steps += [
-            ("7. Temporal ML Causal Data Preparation", [py, "src/ml_pipeline/data_prep.py"]),
-            ("8. Train Model 1 (Pull Classifier at ATD)", [py, "src/ml_pipeline/train_model1_pull.py"]),
-            ("9. Train Model 2 (Customer Wait at ATA)", [py, "src/ml_pipeline/train_model2_wait.py"]),
-            ("10. Train Model 3 (Dwell + >90d Breach Risk)", [py, "src/ml_pipeline/train_model3_dwell.py"]),
-            ("11. One-Shot Blind Year 6 Holdout Evaluation", [py, "src/ml_pipeline/evaluate_holdout.py"]),
+            ("8. Temporal ML Causal Data Preparation", [py, "src/ml_pipeline/data_prep.py"]),
+            ("9. Train Model 1 (Pull Classifier at ATD)", [py, "src/ml_pipeline/train_model1_pull.py"]),
+            ("10. Train Model 2 (Customer Wait at ATA)", [py, "src/ml_pipeline/train_model2_wait.py"]),
+            ("11. Train Model 3 (Dwell + >90d Breach Risk)", [py, "src/ml_pipeline/train_model3_dwell.py"]),
+            ("12. One-Shot Blind Year 6 Holdout Evaluation", [py, "src/ml_pipeline/evaluate_holdout.py"]),
         ]
     steps += [
-        ("12. Build Dynamic 5-Sheet Excel Financial Model", [py, "src/deliverables/build_wc_excel_model.py"]),
-        ("13. Generate Publication-Grade Analytics Charts", [py, "src/deliverables/generate_charts.py"]),
+        ("13. Build Dynamic 5-Sheet Excel Financial Model", [py, "src/deliverables/build_wc_excel_model.py"]),
+        ("14. Generate Publication-Grade Analytics Charts", [py, "src/deliverables/generate_charts.py"]),
     ]
     if not args.skip_ml:
         steps.append(
-            ("14. Generate Zero-Drift Reports, HTML Simulator & README", [py, "src/deliverables/generate_reports_and_dashboard.py"])
+            ("15. Generate Zero-Drift Reports, HTML Simulator & README", [py, "src/deliverables/generate_reports_and_dashboard.py"])
         )
 
     for title, cmd in steps:
